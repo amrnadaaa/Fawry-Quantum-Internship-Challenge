@@ -54,12 +54,10 @@ public class Radar {
         return fine;
     }
 
-    // Requirement: get all fines
     public List<Fine> getAllPossibleFines() {
         return fines;
     }
 
-    // Requirement: get violated rules with count
     public Map<String, Integer> getViolatedRulesCount() {
         return violatedRulesCount;
     }

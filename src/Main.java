@@ -25,11 +25,8 @@ public class Main {
         Radar radar = new Radar(rules);
 
         Observation observation = new Observation(
-                "ABC123",
-                LocalDate.now(),
-                CarType.Private,
-                false,
-                90
+                "ABC123", LocalDate.now(), CarType.Private, false,90
+
         );
 
         radar.process(observation);
@@ -41,14 +38,12 @@ public class Main {
             System.out.println("Violations:");
 
             fine.getViolations().forEach(v ->
-                    System.out.println("- " + v.getViolationType()
+                    System.out.println(  v.getViolationType()
                             + " : " + v.getViolationAmount() + " EGP"));
 
             System.out.println();
         }
-
-        // Requirement 2: Get all violated rules with count
-        System.out.println("Violated Rules:");
+        System.out.println("Violated Rules");
 
         for (Map.Entry<String, Integer> entry : radar.getViolatedRulesCount().entrySet()) {
             System.out.println(entry.getKey() + " : " + entry.getValue());
